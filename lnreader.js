@@ -13,7 +13,7 @@
 if (!window.__nwRsvp) {
   window.__nwRsvp = true;
   (function () {
-    var VERSION = 10;
+    var VERSION = 11;
     var S = {
       wpm: 300,      // speed, words a minute
       words: 1,      // word view: words shown at a time, 1, 2 or 3
@@ -25,7 +25,8 @@ if (!window.__nwRsvp) {
       auto: 1,       // lines view: 1 moves by itself, 0 moves when you tap
       match: 0,      // 1 uses LNReader's own colours and font, 0 uses ours
       smart: 0,      // 1 slows for dense passages and speeds up for quick dialogue
-      skip: 1        // 1 leaves out translator notes, links and repeated titles
+      skip: 1,       // 1 leaves out translator notes, links and repeated titles
+      hint: 1        // 1 shows the short how-to the first time
     };
     var BUTTON_UP = 96;  // how far the start button sits above the bottom edge, in px
 
@@ -34,7 +35,7 @@ if (!window.__nwRsvp) {
     var SENT = /[.!?…。！？]["'”’)\]»]*$/, SOFT = /[,;:—–]["'”’)\]»]*$|--$/;
     var W = [], blockOf = [], sentStart = [], paraEnd = [], cum = [0], blocks = [], spans = [], marked = 0;
     var i = 0, playing = false, timer = 0, due = 0, ramp = 0, open = false, waitingNext = false, chapId = null, sent = -1, last = null, slowTo = -1;
-    var stats = { d: '', w: 0, ms: 0 }, canStore = false, viaInstaller = !!window.__nwRsvpL;
+    var stats = { d: '', w: 0, ms: 0, h: {} }, canStore = false, viaInstaller = !!window.__nwRsvpL;
     // The installer, as offered on the page (lnreader-loader.js), so settings can be handed back as one whole snippet.
     var INSTALLER = "if(!window.__nwRsvpL){window.__nwRsvpL=1;(function(){var u='https://lab.numinousworks.com/reader/lnreader.js',k='nwRsvpCode',run=function(t){(0,eval)(t)};fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){try{localStorage.setItem(k,t)}catch(e){}run(t)}).catch(function(){try{var t=localStorage.getItem(k);if(t)run(t)}catch(e){}})})()}";
 
@@ -43,10 +44,11 @@ if (!window.__nwRsvp) {
     // (downloaded chapters have no site address), so failing to store is expected and harmless.
     function take(from) { if (from) for (var k in S) if (typeof from[k] === typeof S[k]) S[k] = from[k]; }
     take(window.nwRsvpSet);
+    if (window.nwRsvpSet && window.nwRsvpSet.hint === undefined) S.hint = 0;   // settings kept from before the how-to existed: not a newcomer
     try {
       localStorage.setItem('nwRsvpTest', '1'); canStore = localStorage.getItem('nwRsvpTest') === '1';
       take(JSON.parse(localStorage.getItem('nwRsvpSet') || 'null'));
-      var st = JSON.parse(localStorage.getItem('nwRsvpStats') || 'null'); if (st && st.d === today()) stats = st;
+      var st = JSON.parse(localStorage.getItem('nwRsvpStats') || 'null'); if (st) { if (st.d === today()) stats = st; else stats.h = st.h || {}; if (!stats.h) stats.h = {}; }
     } catch (e) {}
     S.wpm = Math.max(MIN, Math.min(MAX, S.wpm)); S.lines = Math.max(2, Math.min(5, S.lines)); if (!HUES[S.hue]) S.hue = 'red'; if (!SIZES[S.size]) S.size = 1;
     function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -90,6 +92,9 @@ if (!window.__nwRsvp) {
       '#nw-rsvp .set .tog i{flex:none;width:24px;height:24px;border:1px solid rgba(128,128,128,.7);border-radius:6px;font:700 16px/22px sans-serif;text-align:center}' +
       '#nw-rsvp .set .tog.on i{background:var(--f);border-color:var(--f);color:#16100f}#nw-rsvp .set .tog.on i:before{content:"\\2713"}' +
       '#nw-rsvp .set .tog small{display:block;font-size:12.5px;opacity:.6}' +
+      '#nw-rsvp .tip{display:none;position:absolute;inset:0;z-index:3;align-items:center;justify-content:center;background:#0B0B0C;color:#EDEBE6;font:16px/1.5 sans-serif}#nw-rsvp.tipping .tip{display:flex}' +
+      '#nw-rsvp .tip div{max-width:300px;padding:0 24px}#nw-rsvp .tip h2{margin:0 0 14px;font:600 19px/1.3 sans-serif}#nw-rsvp .tip p{margin:0 0 10px}#nw-rsvp .tip b{color:var(--f);font-weight:600}' +
+      '#nw-rsvp .tip .ok{display:block;width:100%;height:46px;margin-top:20px;border-radius:23px;background:var(--f);border-color:var(--f);color:#16100f;font:600 16px/1 sans-serif}' +
       '#nw-rsvp .set .foot{margin:16px 0 0;font-size:13px;line-height:1.5;opacity:.65}#nw-rsvp .set .note{margin:0 0 8px;font-size:13px;line-height:1.6;opacity:.85;white-space:pre-line}' +
       '#nw-rsvp .set .code{padding:10px;border:1px solid rgba(128,128,128,.5);border-radius:10px;font:12px/1.5 monospace;white-space:pre-wrap;word-break:break-all;user-select:text;-webkit-user-select:text}' +
       '#nw-rsvp .set .copy{display:block;width:100%;height:42px;margin-top:8px;border-radius:10px;font-size:15px}' +
@@ -130,7 +135,9 @@ if (!window.__nwRsvp) {
       tog('skip', 'Skip notes and links', 'Leaves out translator notes, web links, repeated titles and divider lines.') +
       tog('match', 'Use LNReader’s colours and font', 'Off uses this reader’s own dark look.') +
       '<h3>Keep these settings for good</h3><p class="note"></p><div class="code"></div><button type="button" class="copy">Copy the line</button>' +
-      '<p class="foot"></p></div>';
+      '<p class="foot"></p></div>' +
+      '<div class="tip"><div><h2>How it works</h2><p><b>Tap</b> to play or pause</p><p><b>Swipe up or down</b> to go faster or slower</p><p><b>Swipe right</b> to go back a sentence</p>' +
+      '<p><b>≡</b> shows a few lines at a time</p><p><b>⚙</b> opens settings</p><button type="button" class="ok">Got it</button></div></div>';
     document.body.appendChild(go); document.body.appendChild(o);
     var q = function (s) { return o.querySelector(s); };
     var box = q('.box'), word = q('.w'), wl = word.children[0], wp = word.children[1], wr = word.children[2], ln = q('.ln');
@@ -158,10 +165,21 @@ if (!window.__nwRsvp) {
         q('.copy').textContent = 'Copy the line';
       }
       var real = actual();
-      q('.foot').textContent = (real ? 'Today: ' + stats.w.toLocaleString() + ' words read, at ' + real + ' words a minute in practice (pauses at punctuation included). ' : '') +
+      var wk = week();
+      q('.foot').textContent = (real ? (canStore ? 'Today: ' : 'This visit: ') + stats.w.toLocaleString() + ' words read, at ' + real + ' words a minute in practice (pauses at punctuation included). ' : '') +
+        (canStore && wk > stats.w ? 'Last 7 days: ' + wk.toLocaleString() + ' words. ' : '') +
         'Version ' + VERSION + '. Made by Numinous Works. An unofficial add-on for LNReader.';
     }
     // Words a minute actually achieved today while playing, once there is enough to go on.
+    // Words read over the last seven days, today included. Older days are dropped.
+    function week() {
+      var sum = 0, now = Date.now();
+      for (var d in stats.h) {
+        var p = d.split('-'), age = (now - new Date(+p[0], p[1] - 1, +p[2]).getTime()) / 86400000;
+        if (age < 7) sum += stats.h[d]; else delete stats.h[d];
+      }
+      return sum;
+    }
     function actual() { return stats.ms > 20000 ? Math.round(stats.w / (stats.ms / 60000)) : 0; }
 
     // Parts of a page that are not the story.
@@ -343,8 +361,8 @@ if (!window.__nwRsvp) {
       var wait = (cum[i + n] - cum[i]) * 60000 / S.wpm * slow;
       due += wait;
       timer = setTimeout(function () {
-        if (stats.d !== today()) stats = { d: today(), w: 0, ms: 0 };
-        stats.w += n; stats.ms += wait;
+        if (stats.d !== today()) stats = { d: today(), w: 0, ms: 0, h: stats.h || {} };
+        stats.w += n; stats.ms += wait; stats.h[stats.d] = stats.w;
         if (i + n >= W.length) { finish(); return; }
         i += n; tick();
       }, Math.max(0, due - performance.now()));
@@ -405,7 +423,7 @@ if (!window.__nwRsvp) {
       if (!W.length) { alert('Speed reader: no text found in this chapter.'); return; }
       i = fromTop ? 0 : firstVisible();
       hideBars();
-      open = true; o.classList.add('on'); o.classList.remove('setting'); go.style.display = 'none'; q('.next').style.display = 'none';
+      open = true; o.classList.add('on'); o.classList.remove('setting'); o.classList.toggle('tipping', !!S.hint && !waitingNext); go.style.display = 'none'; q('.next').style.display = 'none';
       setView(S.view);
     }
     function close() {
@@ -423,7 +441,9 @@ if (!window.__nwRsvp) {
     ['click', 'touchstart', 'touchmove', 'touchend', 'pointermove'].forEach(function (t) { o.addEventListener(t, quiet); go.addEventListener(t, quiet); });
     go.addEventListener('click', function () { start(false); });
     var down = null;
-    o.addEventListener('pointerdown', function (e) { e.stopPropagation(); down = hideBars() || e.target.closest('button,.set') ? null : { x: e.clientX, y: e.clientY }; });
+    o.addEventListener('pointerdown', function (e) { e.stopPropagation(); down = hideBars() || e.target.closest('button,.set,.tip') ? null : { x: e.clientX, y: e.clientY };
+      if (e.target.closest('.tip')) { o.classList.remove('tipping'); S.hint = 0; keep(); }   // any touch puts the how-to away for good
+    });
     o.addEventListener('pointerup', function (e) {
       e.stopPropagation();
       if (!down) return;

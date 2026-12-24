@@ -1,14 +1,17 @@
 # Speed reader for LNReader
 
-A script that adds a speed-reading mode to the [LNReader](https://github.com/lnreader/lnreader) app on Android. It shows a chapter one word at a time, or a few lines at a time, at a pace you set. The one-word way is sometimes called RSVP (rapid serial visual presentation).
+A script that adds a focused reading mode to the [LNReader](https://github.com/lnreader/lnreader) app on Android. It has two views:
+
+- **A few lines at a time.** Two to five lines on a clear screen. Move them with a tap anywhere, with no volume keys, or let them roll smoothly at your pace. Good on a treadmill, or one-handed on a train.
+- **One word at a time.** Each word appears in the same spot, with one letter marked for your eye to rest on. This is sometimes called RSVP (rapid serial visual presentation).
 
 It works for web novels and for EPUB files you have added to LNReader.
 
 **This is an unofficial add-on.** It uses the app's own Custom Code setting and changes nothing in the app. If something goes wrong, please [open an issue here](../../issues), not on LNReader's tracker.
 
 <p>
-  <img src="images/word-view.jpg" alt="One word on screen, with one letter in colour between two marks" width="230">
   <img src="images/lines-view.jpg" alt="Four lines of a chapter on screen" width="230">
+  <img src="images/word-view.jpg" alt="One word on screen, with one letter in colour between two marks" width="230">
   <img src="images/settings.jpg" alt="The settings panel" width="230">
 </p>
 
@@ -38,7 +41,7 @@ The installer runs code that can change after you install it. If you would rathe
 | **⚙** | Open settings |
 | **✕** | Close. The chapter scrolls to where you stopped |
 
-In the lines view you can let the lines move by themselves or move them with a tap. The tap setting suits a treadmill.
+The first time you open it, a short how-to shows these. In the lines view, choose in settings whether the lines move by themselves or when you tap.
 
 ## Settings
 
