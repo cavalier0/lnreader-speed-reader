@@ -1,4 +1,4 @@
-/* Speed reader for LNReader (Android), from lab.numinousworks.com/reader
+/* Speed reader for LNReader (Android), from reader.numinousworks.com
    Paste all of this into: More > Settings > Custom Code > Code Snippets > + JavaScript.
 
    Round button, bottom right of a chapter (a word with one red letter): start from the paragraph on screen.
@@ -13,7 +13,7 @@
 if (!window.__nwRsvp) {
   window.__nwRsvp = true;
   (function () {
-    var VERSION = 11;
+    var VERSION = 12;
     var S = {
       wpm: 300,      // speed, words a minute
       words: 1,      // word view: words shown at a time, 1, 2 or 3
@@ -36,8 +36,8 @@ if (!window.__nwRsvp) {
     var W = [], blockOf = [], sentStart = [], paraEnd = [], cum = [0], blocks = [], spans = [], marked = 0;
     var i = 0, playing = false, timer = 0, due = 0, ramp = 0, open = false, waitingNext = false, chapId = null, sent = -1, last = null, slowTo = -1;
     var stats = { d: '', w: 0, ms: 0, h: {} }, canStore = false, viaInstaller = !!window.__nwRsvpL;
-    // The installer, as offered on the page (lnreader-loader.js), so settings can be handed back as one whole snippet.
-    var INSTALLER = "if(!window.__nwRsvpL){window.__nwRsvpL=1;(function(){var u='https://lab.numinousworks.com/reader/lnreader.js',k='nwRsvpCode',run=function(t){(0,eval)(t)};fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){try{localStorage.setItem(k,t)}catch(e){}run(t)}).catch(function(){try{var t=localStorage.getItem(k);if(t)run(t)}catch(e){}})})()}";
+    // The installer, as offered on the page (installer.js), so settings can be handed back as one whole snippet.
+    var INSTALLER = "if(!window.__nwRsvpL){window.__nwRsvpL=1;(function(){var u='https://reader.numinousworks.com/lnreader.js',k='nwRsvpCode',run=function(t){(0,eval)(t)};fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){try{localStorage.setItem(k,t)}catch(e){}run(t)}).catch(function(){try{var t=localStorage.getItem(k);if(t)run(t)}catch(e){}})})()}";
 
     // Settings: the values above, then any set in the snippet (window.nwRsvpSet = { wpm: 350 }),
     // then whatever was changed with the gear. The app does not allow storage for every source
@@ -156,7 +156,7 @@ if (!window.__nwRsvp) {
       for (var j = 0; j < t.length; j++) { var on = !!S[t[j].getAttribute('data-t')]; t[j].classList.toggle('on', on); t[j].setAttribute('aria-pressed', on); }
       var line = 'window.nwRsvpSet=' + JSON.stringify(S) + ';', why = canStore ? 'Settings are remembered for this source. To use them everywhere' : 'This book\u2019s source cannot remember settings, so they reset when you leave. To keep them';
       if (viaInstaller) {
-        q('.code').textContent = '// Speed reader for LNReader, from lab.numinousworks.com/reader\n// Your settings are on the next line.\n' + line + '\n' + INSTALLER;
+        q('.code').textContent = '// Speed reader for LNReader, from reader.numinousworks.com\n// Your settings are on the next line.\n' + line + '\n' + INSTALLER;
         q('.note').textContent = why + ':\n1. Tap Copy my snippet.\n2. In LNReader, open More, Settings, Custom Code, and open your speed reader snippet.\n3. Delete everything in it.\n4. Paste and save.';
         q('.copy').textContent = 'Copy my snippet';
       } else {

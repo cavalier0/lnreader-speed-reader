@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Reader · Numinous Works</title>
+<meta name="description" content="A speed reader that shows one word at a time, or a few lines at a time. Paste text or open an EPUB. Nothing leaves your device.">
+<link rel="canonical" href="https://reader.numinousworks.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Numinous Works">
+<meta property="og:title" content="The Reader">
+<meta property="og:description" content="Read one word at a time, or a few lines at a time. Paste text or open an EPUB. Nothing leaves your device.">
+<meta property="og:url" content="https://reader.numinousworks.com/">
+<meta property="og:locale" content="en_GB">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="stylesheet" href="reader.css?v=2">
+</head>
+<body>
+
+<header class="top"><a href="https://lab.numinousworks.com/">← Lab</a><span class="t">The Reader</span><a class="r" href="https://numinousworks.com/#in">Numinous Works ↗</a></header>
+
+<main id="load">
+  <h1>Read one word at a time</h1>
+  <p class="lede">Paste some text or open a file. Each word appears in the same spot, so your eyes stay still. One letter is coloured to hold your focus.</p>
+
+  <div id="resume" class="resume" hidden>
+    <div><span class="k">Carry on</span><span id="resume-title" class="v"></span><span id="resume-meta" class="m"></span></div>
+    <button id="resume-go" class="btn btn--go" type="button">Continue</button>
+  </div>
+
+  <div id="drop" class="drop">
+    <label class="visually-hidden" for="text">Text to read</label>
+    <textarea id="text" rows="7" placeholder="Paste text here, or drop a .txt or .epub file" spellcheck="false" autocomplete="off"></textarea>
+    <div class="row">
+      <button id="start" class="btn btn--go" type="button">Start reading</button>
+      <label class="btn" for="file">Open a file</label>
+      <input id="file" class="visually-hidden" type="file" accept=".txt,.text,.md,.epub,text/plain,application/epub+zip">
+      <button id="sample" class="btn btn--quiet" type="button">Try a sample</button>
+    </div>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  </div>
+
+  <section class="notes">
+    <h2>How to use it</h2>
+    <ul>
+      <li><b>Tap</b> the word to play or pause.</li>
+      <li><b>Swipe up or down</b> to go faster or slower.</li>
+      <li><b>Swipe right</b> to go back a sentence. Swipe left to skip one.</li>
+      <li><b>Lines</b> shows a few lines at a time instead of one word.</li>
+      <li>Your place is saved on this device.</li>
+    </ul>
+    <p class="small">On a keyboard: space plays, the left and right arrows move by a sentence, up and down change the speed.</p>
+    <p class="small">A fair warning: past about 400 words a minute, most people take in less of what they read. Use the speed that still lets you follow the story.</p>
+  </section>
+
+  <section class="notes" id="lnreader">
+    <h2>Inside LNReader</h2>
+    <p>The same reader as a script for the <a href="https://github.com/lnreader/lnreader" rel="noopener">LNReader</a> app on Android. It adds a small button to every chapter, for web novels and for EPUB files you have added to the app.</p>
+    <ol id="ln-steps">
+      <li>Tap <b>Copy the installer</b> below.</li>
+      <li>In LNReader, open <b>More → Settings → Custom Code</b>.</li>
+      <li>Under <b>Code Snippets</b>, tap <b>+ JavaScript</b>.</li>
+      <li>Paste, give it a name such as “RSVP”, and save. Check its switch is on.</li>
+      <li>Open a chapter. Tap the round button at the bottom right. It shows a word with one red letter.</li>
+    </ol>
+    <div class="row">
+      <button id="ln-copy" class="btn btn--go" type="button" data-src="loader">Copy the installer</button>
+      <button id="ln-copy-full" class="btn" type="button" data-src="full">Copy the full script</button>
+      <a class="btn" href="lnreader.js" download="lnreader-rsvp.js">Download it</a>
+    </div>
+    <p id="ln-msg" class="msg" role="status" aria-live="polite"></p>
+    <ul class="small">
+      <li><b>The installer</b> is a few lines that fetch the newest reader from this site each time you open a chapter, so updates arrive by themselves. Your phone contacts this site to do that; nothing about you or your book is sent.</li>
+      <li><b>The full script</b> is the whole reader. It never contacts this site, and it works offline. To update it, copy and paste again. Choose this if you read offline or would rather not run code that can change.</li>
+      <li>It starts from the paragraph on screen. Tap to pause, swipe up or down for speed, swipe right to go back a sentence.</li>
+      <li>The <b>≡</b> button switches to a few lines at a time. The same button then switches back to one word. The <b>⚙</b> at the top right opens settings.</li>
+      <li><b>Smart speed</b>, in settings, slows down for long, dense passages and speeds up for quick dialogue. It is off until you turn it on.</li>
+      <li>It leaves out translator notes, web links and repeated titles. You can turn that off in settings.</li>
+      <li>LNReader is told how far you have read, so a finished chapter is marked as read. At the end it offers <b>Next chapter</b>.</li>
+      <li>For some sources, downloaded chapters among them, the app gives scripts no storage, so settings reset when you leave. To keep them for good, open settings and follow the steps under <b>Keep these settings for good</b>.</li>
+      <li>The phone’s back button leaves the chapter, so use ✕ to close the reader.</li>
+      <li>Written against LNReader 2.1.5 and used inside the app. It is an unofficial add-on, so please send its problems to us and not to the LNReader team.</li>
+      <li>Problems or ideas? <a href="https://github.com/cavalier0/lnreader-speed-reader/issues" rel="noopener">Tell me on GitHub</a>. The <a href="https://github.com/cavalier0/lnreader-speed-reader" rel="noopener">code is there to read</a> too.</li>
+    </ul>
+  </section>
+
+  <p class="foot">Your text stays on this device. Nothing is uploaded, no cookies, no tracking.</p>
+</main>
+
+<div id="read" class="read" hidden>
+  <div class="read-top">
+    <button id="close" class="ic" type="button" aria-label="Back to your text">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <span id="title" class="read-title"></span>
+    <select id="chapter" class="chapter" aria-label="Chapter" hidden></select>
+  </div>
+
+  <div id="stage" class="stage" role="button" tabindex="0" aria-label="Reading area. Tap to play or pause.">
+    <div id="wordbox" class="wordbox">
+      <div id="word" class="word" aria-live="off"><span id="wl" class="wl"></span><span id="wp" class="wp"></span><span id="wr" class="wr"></span></div>
+      <p id="context" class="context"></p>
+    </div>
+    <div id="linebox" class="linebox" hidden><div id="lines" class="lines"></div></div>
+    <p id="hint" class="hint">Tap to start</p>
+  </div>
+
+  <div class="panel">
+    <div class="prog">
+      <input id="seek" type="range" min="0" max="0" value="0" step="1" aria-label="Position">
+      <div class="prog-meta"><span id="left"></span><span id="pct"></span></div>
+    </div>
+    <div class="transport">
+      <button id="back" class="ic ic--lg" type="button" aria-label="Back a sentence">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg>
+      </button>
+      <button id="play" class="play" type="button" aria-label="Play">
+        <svg id="i-play" viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        <svg id="i-pause" viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true" hidden><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        <svg id="i-next" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <button id="fwd" class="ic ic--lg" type="button" aria-label="Forward a sentence">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6l6 6-6 6M5 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="bar">
+      <div class="speed">
+        <button id="slower" class="ic" type="button" aria-label="Slower">−</button>
+        <span class="wpm"><b id="wpm">300</b><i>wpm</i></span>
+        <button id="faster" class="ic" type="button" aria-label="Faster">+</button>
+      </div>
+      <div class="seg" role="group" aria-label="View">
+        <button id="m-word" type="button" aria-pressed="true">Word</button>
+        <button id="m-lines" type="button" aria-pressed="false">Lines</button>
+      </div>
+      <button id="gear" class="ic" type="button" aria-label="Settings" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-in" role="dialog" aria-label="Settings">
+      <div class="sheet-head"><h2>Settings</h2><button id="sheet-x" class="btn btn--go" type="button">Done</button></div>
+      <div class="opt"><span>Words at a time</span><div class="seg" data-set="chunk"><button data-v="1" type="button">1</button><button data-v="2" type="button">2</button><button data-v="3" type="button">3</button></div></div>
+      <div class="opt"><span>Text size</span><div class="seg" data-set="size"><button data-v="0" type="button">S</button><button data-v="1" type="button">M</button><button data-v="2" type="button">L</button><button data-v="3" type="button">XL</button></div></div>
+      <div class="opt"><span>Pause at punctuation</span><div class="seg" data-set="pause"><button data-v="0" type="button">Off</button><button data-v="1" type="button">Short</button><button data-v="2" type="button">Long</button></div></div>
+      <div class="opt"><span>Focus colour</span><div class="seg" data-set="hue"><button data-v="red" type="button">Red</button><button data-v="amber" type="button">Amber</button><button data-v="teal" type="button">Teal</button></div></div>
+      <div class="opt"><span>Lines view: lines shown</span><div class="seg" data-set="lines"><button data-v="2" type="button">2</button><button data-v="3" type="button">3</button><button data-v="4" type="button">4</button><button data-v="5" type="button">5</button></div></div>
+      <div class="opt"><span>Lines view: move</span><div class="seg" data-set="linesAuto"><button data-v="1" type="button">By itself</button><button data-v="0" type="button">When I tap</button></div></div>
+      <div class="opt"><span>Speed</span><div class="seg" data-set="wpm"><button data-v="250" type="button">250</button><button data-v="300" type="button">300</button><button data-v="400" type="button">400</button><button data-v="500" type="button">500</button></div></div>
+    </div>
+  </div>
+</div>
+
+<script src="reader.js?v=4"></script>
+</body>
+</html>

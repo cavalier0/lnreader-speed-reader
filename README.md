@@ -17,7 +17,7 @@ It works for web novels and for EPUB files you have added to LNReader.
 
 ## Install
 
-1. Open <https://lab.numinousworks.com/reader/#lnreader> on your phone and tap **Copy the installer**.
+1. Open <https://reader.numinousworks.com/#lnreader> on your phone and tap **Copy the installer**.
 2. In LNReader, open **More → Settings → Custom Code**.
 3. Under **Code Snippets**, tap **+ JavaScript**.
 4. Paste, give it a name such as "RSVP", and save. Check its switch is on.
@@ -25,10 +25,10 @@ It works for web novels and for EPUB files you have added to LNReader.
 
 ### Installer or full script
 
-- **The installer** ([installer.js](installer.js)) is a few lines. Each time you open a chapter it fetches the newest reader from `lab.numinousworks.com`, so updates arrive by themselves. Your phone contacts that site to do so. Nothing about you or your book is sent. Offline, it uses the last copy it fetched, where the app allows storage.
-- **The full script** ([lnreader.js](lnreader.js)) is the whole reader. It never contacts any site and it works offline. To update it, copy and paste again.
+- **The installer** ([installer.js](site/installer.js)) is a few lines. Each time you open a chapter it fetches the newest reader from `reader.numinousworks.com`, so updates arrive by themselves. Your phone contacts that site to do so. Nothing about you or your book is sent. Offline, it uses the last copy it fetched, where the app allows storage.
+- **The full script** ([lnreader.js](site/lnreader.js)) is the whole reader. It never contacts any site and it works offline. To update it, copy and paste again.
 
-The installer runs code that can change after you install it. If you would rather not, use the full script. This repository holds the same file the installer fetches, with its history.
+The installer runs code that can change after you install it. If you would rather not, use the full script. That site is built from this repository, so the file the installer fetches is the one you can read here, with its history.
 
 ## Use
 
@@ -63,8 +63,8 @@ LNReader is told how far you have read, so a finished chapter is marked as read.
 
 ## A version for any text
 
-If you do not use LNReader, the same reader works in a browser for pasted text and EPUB files: <https://lab.numinousworks.com/reader/>. Your text stays on your device.
+If you do not use LNReader, the same reader works in a browser for pasted text and EPUB files: <https://reader.numinousworks.com/>. Your text stays on your device.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE). Made by [Numinous Works](https://numinousworks.com).
+MIT. See [LICENSE](LICENSE). The heading font on the web page is Cormorant Garamond, under the SIL Open Font Licence (see `site/fonts`). Made by [Numinous Works](https://numinousworks.com).
