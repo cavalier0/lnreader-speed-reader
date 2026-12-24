@@ -1,10 +1,10 @@
 /* Speed reader for LNReader (Android), from lab.numinousworks.com/reader
    Paste all of this into: More > Settings > Custom Code > Code Snippets > + JavaScript.
 
-   Round W button, bottom right of a chapter: start from the paragraph on screen.
+   Round button, bottom right of a chapter (a word with one red letter): start from the paragraph on screen.
    Tap: pause / play.     Swipe up / down: faster / slower.
    Swipe right: back a sentence.     Swipe left: skip a sentence.
-   The ≡ button: switch between one word and a few lines at a time.
+   The ≡ button: switch to a few lines at a time. The same button then switches back to one word.
    The gear, top right: settings.
    X: close, and the chapter scrolls to where you stopped.
 
@@ -13,7 +13,7 @@
 if (!window.__nwRsvp) {
   window.__nwRsvp = true;
   (function () {
-    var VERSION = 7;
+    var VERSION = 8;
     var S = {
       wpm: 300,      // speed, words a minute
       words: 1,      // word view: words shown at a time, 1, 2 or 3
@@ -54,7 +54,7 @@ if (!window.__nwRsvp) {
     var css = document.createElement('style');
     css.textContent =
       '#nw-rsvp-go{position:fixed;right:14px;bottom:' + BUTTON_UP + 'px;z-index:2147483000;width:46px;height:46px;border-radius:50%;border:1px solid currentColor;' +
-      'background:var(--readerSettings-theme,#111);color:var(--readerSettings-textColor,#ddd);opacity:.5;font:700 15px/1 sans-serif;padding:0}' +
+      'background:var(--readerSettings-theme,#111);color:var(--readerSettings-textColor,#ddd);opacity:.6;padding:0}' +
       '#nw-rsvp{position:fixed;inset:0;z-index:2147483001;display:none;flex-direction:column;background:#0B0B0C;color:#EDEBE6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;' +
       'text-align:left;text-indent:0;letter-spacing:normal;word-spacing:normal;touch-action:none;user-select:none;-webkit-user-select:none;padding-top:var(--StatusBar-currentHeight,0px)}' +
       '#nw-rsvp.match{background:var(--readerSettings-theme,#0B0B0C);color:var(--readerSettings-textColor,#EDEBE6);font-family:var(--readerSettings-fontFamily,inherit)}' +
@@ -97,8 +97,11 @@ if (!window.__nwRsvp) {
       return h + '</div>';
     }
     function tog(key, label, note) { return '<button type="button" class="tog" data-t="' + key + '"><i></i><span>' + label + '<small>' + note + '</small></span></button>'; }
+    // The reader's own mark: a word with its focus letter between the two guide marks.
+    var MARK = '<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" style="display:block;margin:auto"><rect x="14" y="2" width="2" height="5" fill="var(--f,#FF5A4D)"/><rect x="14" y="23" width="2" height="5" fill="var(--f,#FF5A4D)"/>' +
+      '<rect x="3" y="13" width="8" height="4" rx="2" fill="currentColor"/><rect x="12.5" y="13" width="5" height="4" rx="2" fill="var(--f,#FF5A4D)"/><rect x="19" y="13" width="8" height="4" rx="2" fill="currentColor"/></svg>';
     var go = document.createElement('button');
-    go.id = 'nw-rsvp-go'; go.type = 'button'; go.textContent = 'W'; go.setAttribute('aria-label', 'Open the speed reader');
+    go.id = 'nw-rsvp-go'; go.type = 'button'; go.innerHTML = MARK; go.setAttribute('aria-label', 'Open the speed reader');
     var o = document.createElement('div');
     o.id = 'nw-rsvp';
     o.innerHTML =
@@ -132,14 +135,15 @@ if (!window.__nwRsvp) {
       o.style.setProperty('--f', HUES[S.hue]); o.style.setProperty('--ls', ls + 'px'); o.style.setProperty('--lh', LH + 'px'); o.style.setProperty('--n', S.lines);
       o.classList.toggle('match', !!S.match);
       o.classList.toggle('lines', S.view === 'lines'); o.classList.toggle('auto', S.view === 'lines' && !!S.auto);
-      q('[data-a=view]').textContent = S.view === 'lines' ? 'W' : '≡';
+      if (S.view === 'lines') q('[data-a=view]').innerHTML = MARK; else q('[data-a=view]').textContent = '≡';
+      go.style.setProperty('--f', HUES[S.hue]);
       var b = o.querySelectorAll('.seg button');
       for (var k = 0; k < b.length; k++) b[k].classList.toggle('on', String(S[b[k].parentNode.getAttribute('data-k')]) === b[k].getAttribute('data-v'));
       var t = o.querySelectorAll('.tog');
       for (var j = 0; j < t.length; j++) { var on = !!S[t[j].getAttribute('data-t')]; t[j].classList.toggle('on', on); t[j].setAttribute('aria-pressed', on); }
       var real = actual();
       q('.foot').textContent = (real ? 'Today: ' + stats.w.toLocaleString() + ' words read, at ' + real + ' words a minute in practice (pauses at punctuation included). ' : '') +
-        (canStore ? '' : 'This book’s source cannot remember settings, so they reset when you leave. Downloaded chapters are like this. ') + 'Version ' + VERSION + '.';
+        (canStore ? '' : 'This book’s source cannot remember settings, so they reset when you leave. Downloaded chapters are like this. ') + 'Version ' + VERSION + '. Made by Numinous Works, not by the LNReader team.';
     }
     // Words a minute actually achieved today while playing, once there is enough to go on.
     function actual() { return stats.ms > 20000 ? Math.round(stats.w / (stats.ms / 60000)) : 0; }

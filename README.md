@@ -18,7 +18,7 @@ It works for web novels and for EPUB files you have added to LNReader.
 2. In LNReader, open **More → Settings → Custom Code**.
 3. Under **Code Snippets**, tap **+ JavaScript**.
 4. Paste, give it a name such as "RSVP", and save. Check its switch is on.
-5. Open a chapter. Tap the round **W** button at the bottom right.
+5. Open a chapter. Tap the round button at the bottom right. It shows a word with one red letter.
 
 ### Installer or full script
 
@@ -34,7 +34,7 @@ The installer runs code that can change after you install it. If you would rathe
 | Tap | Pause or play |
 | Swipe up or down | Go faster or slower |
 | Swipe right or left | Go back or forward a sentence |
-| **≡** / **W** | Switch between a few lines and one word |
+| **≡** | Switch to a few lines. The same button switches back to one word |
 | **⚙** | Open settings |
 | **✕** | Close. The chapter scrolls to where you stopped |
 
