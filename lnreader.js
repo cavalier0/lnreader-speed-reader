@@ -9,11 +9,11 @@
    X: close, and the chapter scrolls to where you stopped.
 
    Settings are changed with the gear. The values below are only the starting ones.
-   Not made by the LNReader team. Problems or ideas: github.com/cavalier0/lnreader-speed-reader/issues */
+   An unofficial add-on for LNReader. Problems or ideas: github.com/cavalier0/lnreader-speed-reader/issues */
 if (!window.__nwRsvp) {
   window.__nwRsvp = true;
   (function () {
-    var VERSION = 8;
+    var VERSION = 9;
     var S = {
       wpm: 300,      // speed, words a minute
       words: 1,      // word view: words shown at a time, 1, 2 or 3
@@ -87,7 +87,9 @@ if (!window.__nwRsvp) {
       '#nw-rsvp .set .tog i{flex:none;width:24px;height:24px;border:1px solid rgba(128,128,128,.7);border-radius:6px;font:700 16px/22px sans-serif;text-align:center}' +
       '#nw-rsvp .set .tog.on i{background:var(--f);border-color:var(--f);color:#16100f}#nw-rsvp .set .tog.on i:before{content:"\\2713"}' +
       '#nw-rsvp .set .tog small{display:block;font-size:12.5px;opacity:.6}' +
-      '#nw-rsvp .set .foot{margin:16px 0 0;font-size:13px;line-height:1.5;opacity:.65}' +
+      '#nw-rsvp .set .foot{margin:16px 0 0;font-size:13px;line-height:1.5;opacity:.65}#nw-rsvp .set .note{margin:0 0 8px;font-size:13px;line-height:1.5;opacity:.8}' +
+      '#nw-rsvp .set .code{padding:10px;border:1px solid rgba(128,128,128,.5);border-radius:10px;font:12px/1.5 monospace;word-break:break-all;user-select:text;-webkit-user-select:text}' +
+      '#nw-rsvp .set .copy{display:block;width:100%;height:42px;margin-top:8px;border-radius:10px;font-size:15px}' +
       '#nw-rsvp .set .done{display:block;width:100%;height:48px;margin-top:18px;border-radius:24px;font:600 16px/1 sans-serif}';
     document.head.appendChild(css);
 
@@ -124,6 +126,7 @@ if (!window.__nwRsvp) {
       tog('smart', 'Smart speed', 'Slower for long, dense passages, names and numbers. Faster for quick dialogue. Slows for a moment after you step back.') +
       tog('skip', 'Skip notes and links', 'Leaves out translator notes, web links, repeated titles and divider lines.') +
       tog('match', 'Use LNReader’s colours and font', 'Off uses this reader’s own dark look.') +
+      '<h3>Keep these settings for good</h3><p class="note"></p><div class="code"></div><button type="button" class="copy">Copy the line</button>' +
       '<p class="foot"></p><button type="button" class="done">Done</button></div>';
     document.body.appendChild(go); document.body.appendChild(o);
     var q = function (s) { return o.querySelector(s); };
@@ -141,9 +144,13 @@ if (!window.__nwRsvp) {
       for (var k = 0; k < b.length; k++) b[k].classList.toggle('on', String(S[b[k].parentNode.getAttribute('data-k')]) === b[k].getAttribute('data-v'));
       var t = o.querySelectorAll('.tog');
       for (var j = 0; j < t.length; j++) { var on = !!S[t[j].getAttribute('data-t')]; t[j].classList.toggle('on', on); t[j].setAttribute('aria-pressed', on); }
+      q('.code').textContent = 'window.nwRsvpSet=' + JSON.stringify(S) + ';';
+      q('.note').textContent = (canStore ? 'Settings are remembered for this source. To use them everywhere' : 'This book\u2019s source cannot remember settings, so they reset when you leave. To keep them') +
+        ', copy this line and paste it as the first line of your snippet in LNReader.';
+      q('.copy').textContent = 'Copy the line';
       var real = actual();
       q('.foot').textContent = (real ? 'Today: ' + stats.w.toLocaleString() + ' words read, at ' + real + ' words a minute in practice (pauses at punctuation included). ' : '') +
-        (canStore ? '' : 'This book’s source cannot remember settings, so they reset when you leave. Downloaded chapters are like this. ') + 'Version ' + VERSION + '. Made by Numinous Works, not by the LNReader team.';
+        'Version ' + VERSION + '. Made by Numinous Works. An unofficial add-on for LNReader.';
     }
     // Words a minute actually achieved today while playing, once there is enough to go on.
     function actual() { return stats.ms > 20000 ? Math.round(stats.w / (stats.ms / 60000)) : 0; }
@@ -373,6 +380,17 @@ if (!window.__nwRsvp) {
       try { if (window.reader && reader.hidden && reader.hidden.val === false) { reader.post({ type: 'hide' }); return true; } } catch (e) {}
       return false;
     }
+    // Copy the settings line. The app's page often has no clipboard access, so fall back to
+    // selecting the line, which the reader can then copy with a long press.
+    function copyLine() {
+      var el = q('.code'), btn = q('.copy'), done = function () { btn.textContent = 'Copied. Paste it as the first line of your snippet'; };
+      var manual = function () {
+        var ok = false;
+        try { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); ok = document.execCommand('copy'); } catch (e) {}
+        if (ok) done(); else btn.textContent = 'Press and hold the line above, then choose Copy';
+      };
+      try { navigator.clipboard.writeText(el.textContent).then(done, manual); } catch (e) { manual(); }
+    }
     function start(fromTop) {
       load();
       if (!W.length) { alert('Speed reader: no text found in this chapter.'); return; }
@@ -413,6 +431,7 @@ if (!window.__nwRsvp) {
       else if (a === 'set') { pause(); apply(); o.classList.add('setting'); q('.set').scrollTop = 0; }
       else if (k) { var v = b.getAttribute('data-v'); change(k, typeof S[k] === 'number' ? parseFloat(v) : v); }
       else if (t) change(t, S[t] ? 0 : 1);
+      else if (b.className === 'copy') copyLine();
       else if (b.className === 'done') { o.classList.remove('setting'); show(); }
     });
     // End of chapter: ask the app for the next one, then carry on in it.
