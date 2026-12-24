@@ -4,7 +4,7 @@ A script that adds a speed-reading mode to the [LNReader](https://github.com/lnr
 
 It works for web novels and for EPUB files you have added to LNReader.
 
-**This is not made by the LNReader team.** It uses the app's own Custom Code setting and changes nothing in the app. If something goes wrong, please [open an issue here](../../issues), not on LNReader's tracker.
+**This is an unofficial add-on.** It uses the app's own Custom Code setting and changes nothing in the app. If something goes wrong, please [open an issue here](../../issues), not on LNReader's tracker.
 
 <p>
   <img src="images/word-view.jpg" alt="One word on screen, with one letter in colour between two marks" width="230">
