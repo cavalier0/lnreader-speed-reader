@@ -52,7 +52,7 @@ LNReader is told how far you have read, so a finished chapter is marked as read.
 
 ## Limits
 
-- For some sources, downloaded chapters among them, the app gives scripts no storage. Settings then reset when you leave the chapter. To keep them for good, open settings, tap **Copy the line**, and paste it as the first line of your snippet, above the installer or the script.
+- For some sources, downloaded chapters among them, the app gives scripts no storage. Settings then reset when you leave the chapter. To keep them for good, open settings and follow the steps under **Keep these settings for good**.
 - The phone's back button leaves the chapter. Use **✕** to close the reader.
 - The speed you set is not the speed you get: pauses at punctuation add time. The reader shows the speed really achieved once you have read for a little while.
 - Past about 400 words a minute, most people take in less of what they read.

@@ -13,7 +13,7 @@
 if (!window.__nwRsvp) {
   window.__nwRsvp = true;
   (function () {
-    var VERSION = 9;
+    var VERSION = 10;
     var S = {
       wpm: 300,      // speed, words a minute
       words: 1,      // word view: words shown at a time, 1, 2 or 3
@@ -34,7 +34,9 @@ if (!window.__nwRsvp) {
     var SENT = /[.!?…。！？]["'”’)\]»]*$/, SOFT = /[,;:—–]["'”’)\]»]*$|--$/;
     var W = [], blockOf = [], sentStart = [], paraEnd = [], cum = [0], blocks = [], spans = [], marked = 0;
     var i = 0, playing = false, timer = 0, due = 0, ramp = 0, open = false, waitingNext = false, chapId = null, sent = -1, last = null, slowTo = -1;
-    var stats = { d: '', w: 0, ms: 0 }, canStore = false;
+    var stats = { d: '', w: 0, ms: 0 }, canStore = false, viaInstaller = !!window.__nwRsvpL;
+    // The installer, as offered on the page (lnreader-loader.js), so settings can be handed back as one whole snippet.
+    var INSTALLER = "if(!window.__nwRsvpL){window.__nwRsvpL=1;(function(){var u='https://lab.numinousworks.com/reader/lnreader.js',k='nwRsvpCode',run=function(t){(0,eval)(t)};fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){try{localStorage.setItem(k,t)}catch(e){}run(t)}).catch(function(){try{var t=localStorage.getItem(k);if(t)run(t)}catch(e){}})})()}";
 
     // Settings: the values above, then any set in the snippet (window.nwRsvpSet = { wpm: 350 }),
     // then whatever was changed with the gear. The app does not allow storage for every source
@@ -78,19 +80,20 @@ if (!window.__nwRsvp) {
       '#nw-rsvp .spd{min-width:56px;text-align:center;font:600 17px/1.2 sans-serif}#nw-rsvp .spd small{display:block;font-weight:400;font-size:11px;opacity:.6}' +
       '#nw-rsvp .next{display:none;width:auto;height:48px;border-radius:24px;padding:0 20px;margin:18px auto 0;font-size:16px}' +
       '#nw-rsvp.playing .keys,#nw-rsvp.playing .meta{opacity:.3}#nw-rsvp.playing .ctx{visibility:hidden}' +
-      '#nw-rsvp .set{display:none;position:absolute;inset:0;z-index:2;overflow-y:auto;touch-action:pan-y;background:inherit;padding:calc(var(--StatusBar-currentHeight,0px) + 14px) 18px 28px;font:15px/1.4 sans-serif}' +
+      '#nw-rsvp .set{display:none;position:absolute;inset:0;z-index:2;overflow-y:auto;touch-action:pan-y;background:inherit;padding:0 18px 28px;font:15px/1.4 sans-serif}' +
+      '#nw-rsvp .set .sh{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:0 -18px;padding:calc(var(--StatusBar-currentHeight,0px) + 10px) 18px 10px;background:inherit;border-bottom:1px solid rgba(128,128,128,.25)}' +
       '#nw-rsvp.setting .set{display:block}' +
-      '#nw-rsvp .set h2{margin:0 0 6px;font:600 18px/1.3 sans-serif}#nw-rsvp .set h3{margin:16px 0 6px;font:400 13px/1.3 sans-serif;opacity:.65}' +
+      '#nw-rsvp .set h2{margin:0;font:600 18px/1.3 sans-serif}#nw-rsvp .set h3{margin:16px 0 6px;font:400 13px/1.3 sans-serif;opacity:.65}' +
       '#nw-rsvp .set .seg{display:flex;gap:6px}#nw-rsvp .set .seg button{flex:1;width:auto;height:42px;border-radius:10px;font-size:15px}' +
       '#nw-rsvp .set .seg button.on{background:var(--f);border-color:var(--f);color:#16100f;font-weight:600}' +
       '#nw-rsvp .set .tog{display:flex;align-items:center;gap:12px;width:100%;height:auto;min-height:46px;margin-top:10px;padding:8px 0;border:0;border-radius:0;text-align:left;font-size:15px;line-height:1.35}' +
       '#nw-rsvp .set .tog i{flex:none;width:24px;height:24px;border:1px solid rgba(128,128,128,.7);border-radius:6px;font:700 16px/22px sans-serif;text-align:center}' +
       '#nw-rsvp .set .tog.on i{background:var(--f);border-color:var(--f);color:#16100f}#nw-rsvp .set .tog.on i:before{content:"\\2713"}' +
       '#nw-rsvp .set .tog small{display:block;font-size:12.5px;opacity:.6}' +
-      '#nw-rsvp .set .foot{margin:16px 0 0;font-size:13px;line-height:1.5;opacity:.65}#nw-rsvp .set .note{margin:0 0 8px;font-size:13px;line-height:1.5;opacity:.8}' +
-      '#nw-rsvp .set .code{padding:10px;border:1px solid rgba(128,128,128,.5);border-radius:10px;font:12px/1.5 monospace;word-break:break-all;user-select:text;-webkit-user-select:text}' +
+      '#nw-rsvp .set .foot{margin:16px 0 0;font-size:13px;line-height:1.5;opacity:.65}#nw-rsvp .set .note{margin:0 0 8px;font-size:13px;line-height:1.6;opacity:.85;white-space:pre-line}' +
+      '#nw-rsvp .set .code{padding:10px;border:1px solid rgba(128,128,128,.5);border-radius:10px;font:12px/1.5 monospace;white-space:pre-wrap;word-break:break-all;user-select:text;-webkit-user-select:text}' +
       '#nw-rsvp .set .copy{display:block;width:100%;height:42px;margin-top:8px;border-radius:10px;font-size:15px}' +
-      '#nw-rsvp .set .done{display:block;width:100%;height:48px;margin-top:18px;border-radius:24px;font:600 16px/1 sans-serif}';
+      '#nw-rsvp .set .done{width:auto;height:40px;padding:0 22px;border-radius:20px;background:var(--f);border-color:var(--f);color:#16100f;font:600 15px/1 sans-serif}';
     document.head.appendChild(css);
 
     function seg(key, opts) {
@@ -116,7 +119,7 @@ if (!window.__nwRsvp) {
       '<button data-a="fast" type="button" aria-label="Faster">+</button><button data-a="fwd" type="button" aria-label="Forward">»</button>' +
       '<button data-a="view" type="button" aria-label="Switch between one word and a few lines"></button>' +
       '<button data-a="close" type="button" aria-label="Close">✕</button></div>' +
-      '<div class="set"><h2>Settings</h2>' +
+      '<div class="set"><div class="sh"><h2>Settings</h2><button type="button" class="done">Done</button></div>' +
       '<h3>Words at a time</h3>' + seg('words', [[1, '1'], [2, '2'], [3, '3']]) +
       '<h3>Text size</h3>' + seg('size', [[0, 'S'], [1, 'M'], [2, 'L'], [3, 'XL']]) +
       '<h3>Pause at punctuation</h3>' + seg('pause', [[0, 'Off'], [1, 'Short'], [1.7, 'Long']]) +
@@ -127,7 +130,7 @@ if (!window.__nwRsvp) {
       tog('skip', 'Skip notes and links', 'Leaves out translator notes, web links, repeated titles and divider lines.') +
       tog('match', 'Use LNReader’s colours and font', 'Off uses this reader’s own dark look.') +
       '<h3>Keep these settings for good</h3><p class="note"></p><div class="code"></div><button type="button" class="copy">Copy the line</button>' +
-      '<p class="foot"></p><button type="button" class="done">Done</button></div>';
+      '<p class="foot"></p></div>';
     document.body.appendChild(go); document.body.appendChild(o);
     var q = function (s) { return o.querySelector(s); };
     var box = q('.box'), word = q('.w'), wl = word.children[0], wp = word.children[1], wr = word.children[2], ln = q('.ln');
@@ -144,10 +147,16 @@ if (!window.__nwRsvp) {
       for (var k = 0; k < b.length; k++) b[k].classList.toggle('on', String(S[b[k].parentNode.getAttribute('data-k')]) === b[k].getAttribute('data-v'));
       var t = o.querySelectorAll('.tog');
       for (var j = 0; j < t.length; j++) { var on = !!S[t[j].getAttribute('data-t')]; t[j].classList.toggle('on', on); t[j].setAttribute('aria-pressed', on); }
-      q('.code').textContent = 'window.nwRsvpSet=' + JSON.stringify(S) + ';';
-      q('.note').textContent = (canStore ? 'Settings are remembered for this source. To use them everywhere' : 'This book\u2019s source cannot remember settings, so they reset when you leave. To keep them') +
-        ', copy this line and paste it as the first line of your snippet in LNReader.';
-      q('.copy').textContent = 'Copy the line';
+      var line = 'window.nwRsvpSet=' + JSON.stringify(S) + ';', why = canStore ? 'Settings are remembered for this source. To use them everywhere' : 'This book\u2019s source cannot remember settings, so they reset when you leave. To keep them';
+      if (viaInstaller) {
+        q('.code').textContent = '// Speed reader for LNReader, from lab.numinousworks.com/reader\n// Your settings are on the next line.\n' + line + '\n' + INSTALLER;
+        q('.note').textContent = why + ':\n1. Tap Copy my snippet.\n2. In LNReader, open More, Settings, Custom Code, and open your speed reader snippet.\n3. Delete everything in it.\n4. Paste and save.';
+        q('.copy').textContent = 'Copy my snippet';
+      } else {
+        q('.code').textContent = line;
+        q('.note').textContent = why + ':\n1. Tap Copy the line.\n2. In LNReader, open More, Settings, Custom Code, and open your speed reader snippet.\n3. Paste it as a new line at the very top, above the line that starts /* Speed reader. Not inside that block.\n4. Save.';
+        q('.copy').textContent = 'Copy the line';
+      }
       var real = actual();
       q('.foot').textContent = (real ? 'Today: ' + stats.w.toLocaleString() + ' words read, at ' + real + ' words a minute in practice (pauses at punctuation included). ' : '') +
         'Version ' + VERSION + '. Made by Numinous Works. An unofficial add-on for LNReader.';
@@ -383,11 +392,11 @@ if (!window.__nwRsvp) {
     // Copy the settings line. The app's page often has no clipboard access, so fall back to
     // selecting the line, which the reader can then copy with a long press.
     function copyLine() {
-      var el = q('.code'), btn = q('.copy'), done = function () { btn.textContent = 'Copied. Paste it as the first line of your snippet'; };
+      var el = q('.code'), btn = q('.copy'), done = function () { btn.textContent = viaInstaller ? 'Copied. Now replace your snippet with it' : 'Copied. Paste it at the very top of your snippet'; };
       var manual = function () {
         var ok = false;
         try { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); ok = document.execCommand('copy'); } catch (e) {}
-        if (ok) done(); else btn.textContent = 'Press and hold the line above, then choose Copy';
+        if (ok) done(); else btn.textContent = 'Press and hold the text above, then Copy';
       };
       try { navigator.clipboard.writeText(el.textContent).then(done, manual); } catch (e) { manual(); }
     }
