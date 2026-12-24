@@ -1,12 +1,13 @@
 # Speed reader for LNReader
 
-A script that adds a speed-reading mode to the [LNReader](https://github.com/lnreader/lnreader) app on Android. It shows a chapter one word at a time, or a few lines at a time, at a pace you set.
+A script that adds a speed-reading mode to the [LNReader](https://github.com/lnreader/lnreader) app on Android. It shows a chapter one word at a time, or a few lines at a time, at a pace you set. The one-word way is sometimes called RSVP (rapid serial visual presentation).
 
 **This is not made by the LNReader team.** It uses the app's own Custom Code setting and changes nothing in the app. If something goes wrong, please [open an issue here](../../issues), not on LNReader's tracker.
 
 <p>
-  <img src="images/word-view.jpg" alt="One word on screen, with one letter in red between two marks" width="260">
-  <img src="images/settings.jpg" alt="The settings panel" width="260">
+  <img src="images/word-view.jpg" alt="One word on screen, with one letter in colour between two marks" width="230">
+  <img src="images/lines-view.jpg" alt="Four lines of a chapter on screen" width="230">
+  <img src="images/settings.jpg" alt="The settings panel" width="230">
 </p>
 
 ## Install

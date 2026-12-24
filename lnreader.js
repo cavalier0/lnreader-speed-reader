@@ -13,7 +13,7 @@
 if (!window.__nwRsvp) {
   window.__nwRsvp = true;
   (function () {
-    var VERSION = 6;
+    var VERSION = 7;
     var S = {
       wpm: 300,      // speed, words a minute
       words: 1,      // word view: words shown at a time, 1, 2 or 3
@@ -363,10 +363,17 @@ if (!window.__nwRsvp) {
       } else if (key === 'smart' || key === 'pause') weigh();
       apply(); show();
     }
+    // The app's own top and bottom bars sit above this reader and would cover its buttons.
+    // If they are showing, ask the app to put them away, as a tap on the chapter would.
+    function hideBars() {
+      try { if (window.reader && reader.hidden && reader.hidden.val === false) { reader.post({ type: 'hide' }); return true; } } catch (e) {}
+      return false;
+    }
     function start(fromTop) {
       load();
       if (!W.length) { alert('Speed reader: no text found in this chapter.'); return; }
       i = fromTop ? 0 : firstVisible();
+      hideBars();
       open = true; o.classList.add('on'); o.classList.remove('setting'); go.style.display = 'none'; q('.next').style.display = 'none';
       setView(S.view);
     }
@@ -385,7 +392,7 @@ if (!window.__nwRsvp) {
     ['click', 'touchstart', 'touchmove', 'touchend', 'pointermove'].forEach(function (t) { o.addEventListener(t, quiet); go.addEventListener(t, quiet); });
     go.addEventListener('click', function () { start(false); });
     var down = null;
-    o.addEventListener('pointerdown', function (e) { e.stopPropagation(); down = e.target.closest('button,.set') ? null : { x: e.clientX, y: e.clientY }; });
+    o.addEventListener('pointerdown', function (e) { e.stopPropagation(); down = hideBars() || e.target.closest('button,.set') ? null : { x: e.clientX, y: e.clientY }; });
     o.addEventListener('pointerup', function (e) {
       e.stopPropagation();
       if (!down) return;
