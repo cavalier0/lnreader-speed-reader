@@ -1,4 +1,4 @@
-/* nw.css v0.2.0 — the Numinous Works house system.
+/* nw.css v0.3.1 — the Numinous Works house system.
    Reference: numinousworks.com/brand (brand/index.html in nw-main-site).
 
    WHO USES THIS
@@ -96,6 +96,7 @@
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.005em;
+  text-wrap: balance;
 }
 
 /* Heading: the start of a section. Sentence case, full ink. Small capitals
@@ -120,6 +121,8 @@
   letter-spacing: var(--nw-track-name);
   text-transform: uppercase;
 }
+/* A work's name standing on its own, as on a door. */
+.nw-name--lg { padding-left: 0.2em; font-size: 1.25rem; letter-spacing: 0.2em; }
 
 /* Note: secondary reading text. Use it sparingly: if people need it to use
    the page, it is body text, not a note. Short lines. */
@@ -128,6 +131,7 @@
   color: var(--nw-muted);
   font-size: var(--nw-size-note);
   line-height: 1.55;
+  text-wrap: pretty;
 }
 
 /* Label: a short tag above a small group or a value. Not a section heading. */
@@ -191,6 +195,10 @@
 /* Narrow: the mark alone stands for the company. */
 @media (max-width: 559px) {
   .nw-bar { gap: 0.5rem; }
+  /* The mark is the only way home: a full touch target, centred on the mark
+     so the mark itself stays on the gutter and the trail keeps even gaps. */
+  .nw-bar-home { min-width: 2.75rem; justify-content: center; margin-left: -0.9rem; }
+  .nw-bar-trail .nw-bar-home + a::before { margin-left: 0; }
   .nw-bar-home span {
     position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
     overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
@@ -200,8 +208,8 @@
 
 /* ---------- Foot note ----------
    The last line of a house page: what the page does with your data, if it
-   needs saying, then the company. The main site carries the full statutory
-   footer instead. */
+   needs saying, then the company. The main site's home and the Lab's home
+   carry the full statutory footer instead. */
 .nw-foot {
   margin: 0;
   padding: 2rem var(--nw-gutter);
@@ -228,6 +236,9 @@
 .nw-btn--go:hover { background: #fff; border-color: #fff; }
 .nw-btn--quiet { border-color: transparent; color: var(--nw-muted); }
 .nw-btn--quiet:hover { border-color: transparent; color: var(--nw-ink); }
+/* A switch that is on: outlined brighter, never filled. Only the page's one
+   main action is filled. */
+.nw-btn[aria-pressed=true] { border-color: var(--nw-muted); }
 
 @media (prefers-reduced-motion: reduce) {
   .nw-bar-trail a, .nw-btn { transition: none; }
