@@ -1,0 +1,234 @@
+/* nw.css v0.2.0 — the Numinous Works house system.
+   Reference: numinousworks.com/brand (brand/index.html in nw-main-site).
+
+   WHO USES THIS
+   - House pages MUST: the main site, the Lab, The Reader, every Lab tool.
+   - Worlds (Aethon, Vigil Coast) keep their own look. They owe only a link
+     home and the words "Numinous Works" somewhere on the page.
+
+   HOW IT TRAVELS
+   This repo (nw-main-site) holds the master. Other repos carry a COPY of this
+   file and of assets/fonts/jost-latin-wght-v1.woff2, at the same relative
+   paths. No build step, no request to another origin, so each site's CSP and
+   its cookie-free posture are untouched. When this file changes: bump the
+   version above, copy it out, bump ?v= where it is linked.
+   Never edit a copy. Change the master, then copy.
+
+   WHAT A PAGE MAY SET
+   Its one light: --nw-light (an "r, g, b" triplet) and --nw-accent (a colour
+   that passes 4.5:1 on --nw-bg). Nothing else in the nw- namespace. */
+
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/fonts/jost-latin-wght-v1.woff2) format("woff2");
+}
+
+:root {
+  /* ---- 1. Raw values. Do not use these directly in a page. ---- */
+  --nw-black:  #0B0B0C;
+  --nw-coal:   #131317;
+  --nw-iron:   #1E1E22;
+  --nw-slate:  #33333B;
+  --nw-ash:    #5C5C63;
+  --nw-steel:  #66666E;
+  --nw-stone:  #A6A6AC;
+  --nw-bone:   #EDEBE6;
+  --nw-chalk:  #C9C4B8;
+
+  /* ---- 2. Meanings. Pages use these. ---- */
+  --nw-bg:         var(--nw-black);
+  --nw-surface:    var(--nw-coal);
+  --nw-rule:       var(--nw-iron);
+  --nw-edge:       var(--nw-slate);  /* button outlines, quiet dividers */
+  --nw-field:      var(--nw-steel);  /* the edge of a box you type in: 3.4:1, so it can be found */
+  --nw-ink:        var(--nw-bone);
+  --nw-muted:      var(--nw-stone);  /* 8.1:1, the one grey for text: notes and labels */
+  --nw-faint-text: var(--nw-muted);  /* merged into muted 25 Dec 2026 (the two greys could not be told apart); alias kept for old rules */
+  --nw-faint:      var(--nw-ash);    /* marks and rules only, never text */
+  --nw-focus:      var(--nw-chalk);
+
+  /* The page's one light. Neutral unless the page sets its own. */
+  --nw-light:  237, 235, 230;
+  --nw-accent: var(--nw-ink);
+
+  /* ---- Type: Jost, the face of the lockup. ---- */
+  --nw-font: "Jost", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+             Roboto, "Helvetica Neue", Arial, sans-serif;
+  --nw-track-name:  0.28em;   /* names, as NUMINOUS is set in the lockup */
+  --nw-track-label: 0.2em;    /* small labels */
+  --nw-size-title: clamp(2rem, 6.5vw, 2.5rem);
+  --nw-size-heading: 1.375rem;
+  --nw-size-body:  1.0625rem;
+  --nw-size-note:  1rem;
+  --nw-size-small: 0.9375rem;   /* interface only: the bar, names, captions */
+  /* Jost has a low x-height: it reads about a size smaller than a system
+     font. Nothing on a house page is set below 13px, and secondary text
+     clears 7:1 (lifted 25 Dec 2026 after Ash found the labels hard to read). */
+  --nw-size-label: 0.8125rem;
+
+  --nw-gutter: clamp(1.25rem, 5vw, 3rem);
+  --nw-radius: 12px;
+}
+
+/* ---- 3. Components ---- */
+
+/* Base. Put class="nw" on <body>. */
+.nw {
+  margin: 0;
+  background: var(--nw-bg);
+  color: var(--nw-ink);
+  font-family: var(--nw-font);
+  font-size: var(--nw-size-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+.nw *, .nw *::before, .nw *::after { box-sizing: border-box; }
+.nw :focus-visible { outline: 2px solid var(--nw-focus); outline-offset: 3px; border-radius: 3px; }
+
+/* Title: the one big line on a page. Sentence case, never caps. */
+.nw-title {
+  margin: 0;
+  font-size: var(--nw-size-title);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+
+/* Heading: the start of a section. Sentence case, full ink. Small capitals
+   are for labels, not for headings people navigate by. */
+.nw-heading {
+  margin: 0;
+  color: var(--nw-ink);
+  font-size: var(--nw-size-heading);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Name: a work or a page, set like the lockup. Caps, tracked, short.
+   The left padding balances the trailing letter-space. */
+.nw-name {
+  padding-left: var(--nw-track-name);
+  font-size: var(--nw-size-small);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--nw-track-name);
+  text-transform: uppercase;
+}
+
+/* Note: secondary reading text. Use it sparingly: if people need it to use
+   the page, it is body text, not a note. Short lines. */
+.nw-note {
+  max-width: 34rem;
+  color: var(--nw-muted);
+  font-size: var(--nw-size-note);
+  line-height: 1.55;
+}
+
+/* Label: a short tag above a small group or a value. Not a section heading. */
+.nw-label {
+  margin: 0;
+  color: var(--nw-muted);
+  font-size: var(--nw-size-label);
+  font-weight: 500;
+  letter-spacing: var(--nw-track-label);
+  text-transform: uppercase;
+}
+
+.nw-muted { color: var(--nw-muted); }
+
+/* ---------- The bar ----------
+   One bar on every house page except the main site's home.
+     left    the mark (always links home) and the trail of pages above this one
+     centre  this page's name
+     right   at most one action that belongs to this page, or nothing
+   The trail is how you go up. No arrows, no "back", no second route home.
+
+   <header class="nw-bar">
+     <nav class="nw-bar-trail" aria-label="Numinous Works">
+       <a class="nw-bar-home" href="https://numinousworks.com/#in">
+         <svg class="nw-mark" …></svg><span>Numinous Works</span></a>
+       <a href="https://lab.numinousworks.com/">Lab</a>      (zero or more)
+     </nav>
+     <span class="nw-bar-here nw-name">The Keep</span>
+     <span class="nw-bar-act"></span>
+   </header> */
+
+.nw-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.25rem;
+  padding: 0 var(--nw-gutter);
+  border-bottom: 1px solid var(--nw-rule);
+  font-size: var(--nw-size-small);
+  white-space: nowrap;
+}
+.nw-bar-trail { display: flex; align-items: center; min-width: 0; }
+.nw-bar-trail a {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  min-height: 2.75rem;                 /* a fair touch target */
+  color: var(--nw-muted); text-decoration: none;
+  transition: color 120ms ease;
+}
+.nw-bar-trail a:hover, .nw-bar-trail a:focus-visible { color: var(--nw-ink); }
+.nw-bar-trail a + a { gap: 0; }
+.nw-bar-trail a + a::before {
+  content: ""; width: 1px; height: 0.9em; margin: 0 0.8rem;
+  background: var(--nw-edge); transform: rotate(18deg);
+}
+.nw-mark { display: block; width: 0.95rem; height: auto; flex: none; fill: currentColor; stroke: currentColor; }
+.nw-bar-home .nw-mark { color: var(--nw-ink); }   /* the mark stays lit; its words are quiet */
+.nw-bar-here { grid-column: 2; color: var(--nw-ink); }
+.nw-bar-act { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 0.75rem; }
+
+/* Narrow: the mark alone stands for the company. */
+@media (max-width: 559px) {
+  .nw-bar { gap: 0.5rem; }
+  .nw-bar-home span {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .nw-bar-here { font-size: 0.8125rem; letter-spacing: 0.22em; padding-left: 0.22em; }
+}
+
+/* ---------- Foot note ----------
+   The last line of a house page: what the page does with your data, if it
+   needs saying, then the company. The main site carries the full statutory
+   footer instead. */
+.nw-foot {
+  margin: 0;
+  padding: 2rem var(--nw-gutter);
+  border-top: 1px solid var(--nw-rule);
+  color: var(--nw-muted);
+  font-size: var(--nw-size-label);
+  text-align: center;
+}
+.nw-foot a { color: var(--nw-muted); text-decoration: none; border-bottom: 1px solid var(--nw-faint); }
+.nw-foot a:hover, .nw-foot a:focus-visible { color: var(--nw-ink); border-color: var(--nw-ink); }
+
+/* ---------- Buttons ---------- */
+.nw-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 2.75rem; padding: 0 1.15rem;
+  border: 1px solid var(--nw-edge); border-radius: 999px;
+  background: transparent; color: var(--nw-ink);
+  font: inherit; font-size: 1rem; font-weight: 500; text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.nw-btn:hover { border-color: var(--nw-muted); }
+.nw-btn--go { background: var(--nw-ink); border-color: var(--nw-ink); color: var(--nw-bg); }
+.nw-btn--go:hover { background: #fff; border-color: #fff; }
+.nw-btn--quiet { border-color: transparent; color: var(--nw-muted); }
+.nw-btn--quiet:hover { border-color: transparent; color: var(--nw-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nw-bar-trail a, .nw-btn { transition: none; }
+}

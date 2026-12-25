@@ -67,4 +67,4 @@ If you do not use LNReader, the same reader works in a browser for pasted text a
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE). The heading font on the web page is Cormorant Garamond, under the SIL Open Font Licence (see `site/fonts`). Made by [Numinous Works](https://numinousworks.com).
+MIT. See [LICENSE](LICENSE). The font on the web page is Jost, under the SIL Open Font Licence (see `site/assets/fonts`). Made by [Numinous Works](https://numinousworks.com).

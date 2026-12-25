@@ -14,29 +14,40 @@
 <meta property="og:locale" content="en_GB">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="icon.png" type="image/png">
-<link rel="stylesheet" href="reader.css?v=2">
+<!-- nw.css is a COPY of the Numinous Works house system (master: nw-main-site,
+     reference: numinousworks.com/brand). Never edit it here. -->
+<link rel="stylesheet" href="nw.css?v=4">
+<link rel="stylesheet" href="reader.css?v=6">
 </head>
-<body>
+<body class="nw">
 
-<header class="top"><a href="https://lab.numinousworks.com/">← Lab</a><span class="t">The Reader</span><a class="r" href="https://numinousworks.com/#in">Numinous Works ↗</a></header>
+<!-- The house bar. "top" stays because reader.js hides it while reading. -->
+<header class="nw-bar top">
+  <nav class="nw-bar-trail" aria-label="Numinous Works">
+    <a class="nw-bar-home" href="https://numinousworks.com/#in">
+      <svg class="nw-mark" viewBox="39 46 542 806" aria-hidden="true" focusable="false"><path stroke="none" d="M48 852V500A262 262 0 0 1 230.3 250.4L257.4 335.2A173 173 0 0 0 137 500V852ZM572 852V500A262 262 0 0 0 389.7 250.4L362.6 335.2A173 173 0 0 1 483 500V852Z"/><path fill="none" stroke-width="18" stroke-linecap="round" d="M310 248V55M310 248L243 98M310 248L377 98M310 248L177 142M310 248L443 142"/></svg><span>Numinous Works</span></a>
+  </nav>
+  <span class="nw-bar-here nw-name">The Reader</span>
+  <span class="nw-bar-act"></span>
+</header>
 
 <main id="load">
-  <h1>Read one word at a time</h1>
+  <h1 class="nw-title">Read one word at a time</h1>
   <p class="lede">Paste some text or open a file. Each word appears in the same spot, so your eyes stay still. One letter is coloured to hold your focus.</p>
 
   <div id="resume" class="resume" hidden>
     <div><span class="k">Carry on</span><span id="resume-title" class="v"></span><span id="resume-meta" class="m"></span></div>
-    <button id="resume-go" class="btn btn--go" type="button">Continue</button>
+    <button id="resume-go" class="nw-btn nw-btn--go" type="button">Continue</button>
   </div>
 
   <div id="drop" class="drop">
     <label class="visually-hidden" for="text">Text to read</label>
     <textarea id="text" rows="7" placeholder="Paste text here, or drop a .txt or .epub file" spellcheck="false" autocomplete="off"></textarea>
     <div class="row">
-      <button id="start" class="btn btn--go" type="button">Start reading</button>
-      <label class="btn" for="file">Open a file</label>
+      <button id="start" class="nw-btn nw-btn--go" type="button">Start reading</button>
+      <label class="nw-btn" for="file">Open a file</label>
       <input id="file" class="visually-hidden" type="file" accept=".txt,.text,.md,.epub,text/plain,application/epub+zip">
-      <button id="sample" class="btn btn--quiet" type="button">Try a sample</button>
+      <button id="sample" class="nw-btn nw-btn--quiet" type="button">Try a sample</button>
     </div>
     <p id="msg" class="msg" role="status" aria-live="polite"></p>
   </div>
@@ -65,19 +76,26 @@
       <li>Open a chapter. Tap the round button at the bottom right. It shows a word with one red letter.</li>
     </ol>
     <div class="row">
-      <button id="ln-copy" class="btn btn--go" type="button" data-src="loader">Copy the installer</button>
-      <button id="ln-copy-full" class="btn" type="button" data-src="full">Copy the full script</button>
-      <a class="btn" href="lnreader.js" download="lnreader-rsvp.js">Download it</a>
+      <button id="ln-copy" class="nw-btn nw-btn--go" type="button" data-src="loader">Copy the installer</button>
+      <button id="ln-copy-full" class="nw-btn" type="button" data-src="full">Copy the full script</button>
+      <a class="nw-btn" href="lnreader.js" download="lnreader-rsvp.js">Download it</a>
     </div>
     <p id="ln-msg" class="msg" role="status" aria-live="polite"></p>
-    <ul class="small">
+    <p class="nw-label group">Which one to copy</p>
+    <ul class="ref">
       <li><b>The installer</b> is a few lines that fetch the newest reader from this site each time you open a chapter, so updates arrive by themselves. Your phone contacts this site to do that; nothing about you or your book is sent.</li>
       <li><b>The full script</b> is the whole reader. It never contacts this site, and it works offline. To update it, copy and paste again. Choose this if you read offline or would rather not run code that can change.</li>
+    </ul>
+    <p class="nw-label group">Using it</p>
+    <ul class="ref">
       <li>It starts from the paragraph on screen. Tap to pause, swipe up or down for speed, swipe right to go back a sentence.</li>
       <li>The <b>≡</b> button switches to a few lines at a time. The same button then switches back to one word. The <b>⚙</b> at the top right opens settings.</li>
       <li><b>Smart speed</b>, in settings, slows down for long, dense passages and speeds up for quick dialogue. It is off until you turn it on.</li>
       <li>It leaves out translator notes, web links and repeated titles. You can turn that off in settings.</li>
       <li>LNReader is told how far you have read, so a finished chapter is marked as read. At the end it offers <b>Next chapter</b>.</li>
+    </ul>
+    <p class="nw-label group">Good to know</p>
+    <ul class="ref">
       <li>For some sources, downloaded chapters among them, the app gives scripts no storage, so settings reset when you leave. To keep them for good, open settings and follow the steps under <b>Keep these settings for good</b>.</li>
       <li>The phone’s back button leaves the chapter, so use ✕ to close the reader.</li>
       <li>Written against LNReader 2.1.5 and used inside the app. It is an unofficial add-on, so please send its problems to us and not to the LNReader team.</li>
@@ -85,8 +103,9 @@
     </ul>
   </section>
 
-  <p class="foot">Your text stays on this device. Nothing is uploaded, no cookies, no tracking.</p>
 </main>
+
+<p class="nw-foot">Your text stays on this device. Nothing is uploaded, no cookies, no tracking. · <a href="https://numinousworks.com/#in">Numinous Works</a></p>
 
 <div id="read" class="read" hidden>
   <div class="read-top">
@@ -142,7 +161,7 @@
 
   <div id="sheet" class="sheet" hidden>
     <div class="sheet-in" role="dialog" aria-label="Settings">
-      <div class="sheet-head"><h2>Settings</h2><button id="sheet-x" class="btn btn--go" type="button">Done</button></div>
+      <div class="sheet-head"><h2>Settings</h2><button id="sheet-x" class="nw-btn nw-btn--go" type="button">Done</button></div>
       <div class="opt"><span>Words at a time</span><div class="seg" data-set="chunk"><button data-v="1" type="button">1</button><button data-v="2" type="button">2</button><button data-v="3" type="button">3</button></div></div>
       <div class="opt"><span>Text size</span><div class="seg" data-set="size"><button data-v="0" type="button">S</button><button data-v="1" type="button">M</button><button data-v="2" type="button">L</button><button data-v="3" type="button">XL</button></div></div>
       <div class="opt"><span>Pause at punctuation</span><div class="seg" data-set="pause"><button data-v="0" type="button">Off</button><button data-v="1" type="button">Short</button><button data-v="2" type="button">Long</button></div></div>
